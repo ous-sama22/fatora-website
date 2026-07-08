@@ -37,8 +37,10 @@ Copiez `.env.example` vers `.env.local` et renseignez vos valeurs :
 | `NEXT_PUBLIC_GH_OWNER`  | Propriétaire du dépôt GitHub hébergeant la release `.exe`.         |
 | `NEXT_PUBLIC_GH_REPO`   | Nom du dépôt GitHub hébergeant la release `.exe`.                  |
 
-> ⚠️ Le numéro WhatsApp par défaut (`212600000000`) est un **placeholder**.
-> Renseignez votre vrai numéro avant la mise en ligne.
+> ⚠️ `NEXT_PUBLIC_WHATSAPP` n'a **aucune valeur par défaut** dans le code. Tant
+> qu'elle n'est pas définie (en local dans `.env.local`, ou en production dans
+> les variables d'environnement du projet Vercel), tous les liens/CTA WhatsApp
+> du site sont simplement masqués — jamais un faux numéro affiché.
 
 ## Téléchargement
 

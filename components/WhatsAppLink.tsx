@@ -3,16 +3,15 @@ import type { ReactNode } from "react";
 /**
  * WhatsAppLink — renders an actionable wa.me link.
  *
- * IMPORTANT FOR THE OWNER:
- *   The phone number comes from the env var NEXT_PUBLIC_WHATSAPP and defaults
- *   to the placeholder "212600000000". You MUST set NEXT_PUBLIC_WHATSAPP to
- *   your REAL WhatsApp business number (international format, no '+', no
- *   spaces — e.g. 2126XXXXXXXX) before going live, otherwise this link points
- *   to a non-existent number.
+ * The phone number is NEVER hardcoded in source. It comes exclusively from the
+ * NEXT_PUBLIC_WHATSAPP environment variable, configured in the Vercel project
+ * settings (international format, digits only, no '+', no spaces — e.g.
+ * 2126XXXXXXXX). If the variable is not set, the link and CTA are hidden
+ * rather than pointing at a placeholder/non-existent number.
  */
 
-// Default is a placeholder — replace via NEXT_PUBLIC_WHATSAPP. See note above.
-const RAW_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP ?? "212600000000";
+// No literal fallback — see note above. Empty when not configured.
+const RAW_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP ?? "";
 
 // wa.me only accepts digits.
 const NUMBER = RAW_NUMBER.replace(/[^\d]/g, "");
@@ -29,6 +28,13 @@ export default function WhatsAppLink({
   message = "Bonjour, je suis intéressé(e) par Fatora et je souhaite régler par virement.",
   className,
 }: WhatsAppLinkProps) {
+  if (!NUMBER) {
+    // NEXT_PUBLIC_WHATSAPP is not configured — never render a broken/placeholder
+    // wa.me link. Fail gracefully and silently rather than pointing at a
+    // non-existent number.
+    return null;
+  }
+
   const href = `https://wa.me/${NUMBER}?text=${encodeURIComponent(message)}`;
 
   return (
